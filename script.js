@@ -1,4 +1,3 @@
-
 const menuButton = document.querySelector(".menu-toggle");
 const mobileNav = document.querySelector(".mobile-nav");
 const searchButton = document.querySelector(".search-toggle");
@@ -185,40 +184,6 @@ Object.entries(assetCandidates).forEach(([selector, candidates]) => {
   test();
 });
 
-const logo = document.querySelector(".brand-image");
-const brand = document.querySelector(".brand");
-
-if (logo && brand) {
-  const logoCandidates = [
-    "image/assets/logo.webp",
-    "image/assets/logo.png",
-    "image/assets/logo.jpg",
-    "image/assets/logo.svg"
-  ];
-
-  let current = 0;
-
-  const loadLogo = () => {
-    if (current >= logoCandidates.length) {
-      brand.classList.remove("has-logo");
-      return;
-    }
-
-    logo.onload = () => {
-      brand.classList.add("has-logo");
-    };
-
-    logo.onerror = () => {
-      current++;
-      loadLogo();
-    };
-
-    logo.src = logoCandidates[current];
-  };
-
-  loadLogo();
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   const editorialCards = [...document.querySelectorAll(".editorial-card")];
   const newsCards = [...document.querySelectorAll(".news-card")];
@@ -374,4 +339,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-
