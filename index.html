@@ -25,7 +25,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#" aria-label="VANTA ana sayfa">
-        <img class="brand-image" src="logo.png" alt="VANTA">
+        <img class="brand-image" src="image/assets/logo.png" alt="VANTA">
         <span class="brand-word">VANTA</span>
         <small>Haberin Doğru Adresi</small>
       </a>
@@ -417,7 +417,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#" aria-label="VANTA ana sayfa">
-          <img class="brand-image" src="logo.png" alt="VANTA">
+          <img class="brand-image" src="image/assets/logo.png" alt="VANTA">
         </a>
       </div>
       <div class="follow">
@@ -471,40 +471,6 @@
       <small class="copyright">© 2026 VANTA. Tüm Hakları Saklıdır.</small>
     </div>
   </footer>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const headerBrand = document.querySelector(".site-header .brand");
-      const headerLogo = headerBrand && headerBrand.querySelector(".brand-image");
-      const footerBrand = document.querySelector(".footer-brand .brand");
-      const footerLogo = footerBrand && footerBrand.querySelector(".brand-image");
-
-      if (!headerBrand || !headerLogo || !footerBrand || !footerLogo) return;
-
-      const syncLogo = function () {
-        const logoSource = headerLogo.currentSrc || headerLogo.getAttribute("src");
-        if (logoSource) footerLogo.src = logoSource;
-
-        footerBrand.classList.toggle(
-          "has-logo",
-          headerBrand.classList.contains("has-logo")
-        );
-      };
-
-      syncLogo();
-
-      const observer = new MutationObserver(syncLogo);
-      observer.observe(headerLogo, {
-        attributes: true,
-        attributeFilter: ["src", "class"]
-      });
-
-      observer.observe(headerBrand, {
-        attributes: true,
-        attributeFilter: ["class"]
-      });
-    });
-  </script>
 
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
